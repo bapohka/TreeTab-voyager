@@ -1,0 +1,17 @@
+{
+  "name": "treetab-voyager",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Clean-room, ultra-light Firefox tree-tabs sidebar with virtual scrolling, folders, groups, containers, and zero-AI smart filing.",
+  "homepage": "https://github.com/bapohka/TreeTab-voyager",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bapohka/TreeTab-voyager.git"
+  },
+  "license": "MPL-2.0",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node -e \"import('node:fs').then(async fs=>{const path=await import('node:path');const {execFileSync}=await import('node:child_process');const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?(e.name==='.git'||e.name==='dist'||e.name==='node_modules'?[]:walk(path.join(d,e.name))):e.name.endsWith('.js')?[path.join(d,e.name)]:[]);const files=walk('.');files.forEach(f=>execFileSync(process.execPath,['--check',f],{stdio:'inherit'}));console.log('Syntax OK:',files.length,'files');})\""
+  }
+}

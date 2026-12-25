@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>TreeTab Voyager</title>
+  <link rel="stylesheet" href="sidebar.css" />
+</head>
+<body>
+  <div id="sprite-host"></div>
+
+  <header class="toolbar" role="toolbar">
+    <button class="icon-btn" data-act="new-tab" title="New tab"><svg><use href="#i-plus"/></svg></button>
+    <button class="icon-btn" data-act="toggle-search" title="Search tabs"><svg><use href="#i-search"/></svg></button>
+    <button class="icon-btn" data-act="new-folder" title="New folder"><svg><use href="#i-folder"/></svg></button>
+    <button class="icon-btn" data-act="new-group" title="New group"><svg><use href="#i-group"/></svg></button>
+    <button class="icon-btn" data-act="undo-close" title="Reopen closed tab"><svg><use href="#i-undo"/></svg></button>
+    <button class="icon-btn" data-act="unload-inactive" title="Unload inactive tabs"><svg><use href="#i-unload"/></svg></button>
+    <button class="icon-btn" data-act="backup-now" title="Backup session now"><svg><use href="#i-backup"/></svg></button>
+    <button class="icon-btn" data-act="import-session" title="Import session (.tt_session / Voyager)"><svg><use href="#i-import"/></svg></button>
+    <button class="icon-btn" data-act="open-manager" title="Session &amp; Hibernation Manager"><svg><use href="#i-archive"/></svg></button>
+    <button class="icon-btn toolbar-end" data-act="open-settings" title="Settings"><svg><use href="#i-settings"/></svg></button>
+  </header>
+
+  <div class="search-bar" id="search-bar" hidden>
+    <svg class="search-icon"><use href="#i-search"/></svg>
+    <input id="search-input" type="search" placeholder="Filter title/URL or *audible *muted *unloaded" autocomplete="off" />
+    <span class="search-count" id="search-count"></span>
+  </div>
+
+  <div class="pin-strip" id="pin-strip" hidden></div>
+
+  <div class="audio-bar" id="audio-bar" hidden></div>
+
+  <div class="workspace">
+    <nav class="group-rail" id="group-rail" aria-label="Groups"></nav>
+    <div class="viewport" id="viewport" tabindex="0">
+      <div class="spacer" id="spacer">
+        <div class="drop-indicator" id="drop-indicator" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="status-bar" id="status-bar" hidden></footer>
+
+  <!-- Context menu -->
+  <ul class="context-menu" id="context-menu" hidden></ul>
+
+  <!-- Quick-Move Folder Picker (Alt+M) -->
+  <div class="modal-backdrop" id="quick-move-modal" hidden>
+    <div class="modal" role="dialog" id="quick-move-dialog" aria-label="Move to folder">
+      <div class="modal-head">
+        <svg class="modal-icon"><use href="#i-move"/></svg>
+        <input id="quick-move-input" type="text" placeholder="Move to folder… (type to filter)" autocomplete="off" />
+      </div>
+      <div class="quick-list" id="quick-move-list"></div>
+      <div class="modal-hint" id="quick-move-hint">↑↓ navigate · Enter move · Esc close</div>
+    </div>
+  </div>
+
+  <!-- Folder / Group Edit Dialog -->
+  <div class="modal-backdrop" id="edit-modal" hidden>
+    <div class="modal modal-compact" role="dialog">
+      <div class="modal-title" id="edit-modal-title">Edit</div>
+      <div class="edit-row">
+        <button class="emoji-trigger" id="edit-icon-btn" type="button" title="Pick icon">📁</button>
+        <input id="edit-name-input" type="text" placeholder="Name" autocomplete="off" />
+      </div>
+      <div class="emoji-grid" id="edit-emoji-grid" hidden></div>
+      <div class="color-row" id="edit-color-row"></div>
+      <div class="modal-actions">
+        <button class="btn" id="edit-cancel-btn" type="button">Cancel</button>
+        <button class="btn btn-primary" id="edit-save-btn" type="button">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Session & Hibernation Manager Drawer -->
+  <div class="modal-backdrop" id="manager-modal" hidden>
+    <div class="modal mgr-modal" role="dialog" id="manager-dialog" aria-label="Manager">
+      <div class="mgr-head">
+        <span class="modal-title" id="mgr-title">Manager</span>
+        <button class="icon-btn" id="mgr-close-btn" type="button" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <div class="mgr-tabs" role="tablist">
+        <button class="mgr-tab active" type="button" data-mgr-tab="hibernated" id="mgr-tab-hibernated">Hibernated</button>
+        <button class="mgr-tab" type="button" data-mgr-tab="sessions" id="mgr-tab-sessions">Sessions</button>
+      </div>
+      <div class="mgr-body" id="mgr-panel-hibernated">
+        <div class="mgr-list" id="mgr-list-hibernated"></div>
+      </div>
+      <div class="mgr-body" id="mgr-panel-sessions" hidden>
+        <div class="mgr-save-row">
+          <input id="mgr-save-input" type="text" placeholder="Session name…" autocomplete="off" />
+          <button class="btn btn-primary" id="mgr-save-btn" type="button">Save</button>
+        </div>
+        <div class="quick-section" id="mgr-manual-heading">Saved snapshots</div>
+        <div class="mgr-list" id="mgr-list-manual"></div>
+        <div class="quick-section" id="mgr-auto-heading">Automatic backups</div>
+        <div class="mgr-list" id="mgr-list-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="import-file-input" accept=".json,.tt_session" hidden />
+  <script type="module" src="main.js"></script>
+</body>
+</html>

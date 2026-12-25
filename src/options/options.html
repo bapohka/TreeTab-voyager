@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>TreeTab Voyager — Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div id="sprite-host"></div>
+
+  <main class="page">
+    <header class="page-head">
+      <div>
+        <h1 id="opt-title">TreeTab Voyager — Settings</h1>
+        <p class="subtitle" id="opt-subtitle">Changes apply immediately across all open sidebars.</p>
+      </div>
+      <span class="saved-pill" id="saved-pill" hidden>Saved</span>
+    </header>
+
+    <section class="card">
+      <h2 id="opt-preview-heading">Live preview</h2>
+      <div class="preview-box" id="preview-box">
+        <div class="preview-row folder" id="pv-folder">
+          <svg class="pv-chev"><use href="#i-chevron-down"/></svg>
+          <span class="pv-icon" id="pv-folder-icon">📁</span>
+          <span class="pv-title" id="pv-folder-title">Work folder</span>
+          <span class="pv-badge" id="pv-badge">2</span>
+        </div>
+        <div class="preview-row active" id="pv-tab-1">
+          <svg class="pv-icon pv-globe"><use href="#i-globe"/></svg>
+          <span class="pv-title" id="pv-tab-1-title">Active documentation tab</span>
+        </div>
+        <div class="preview-row" id="pv-tab-2">
+          <svg class="pv-icon pv-globe"><use href="#i-globe"/></svg>
+          <span class="pv-title" id="pv-tab-2-title">Nested child tab</span>
+        </div>
+        <div class="preview-row discarded" id="pv-tab-unloaded">
+          <svg class="pv-icon pv-globe"><use href="#i-globe"/></svg>
+          <span class="pv-title" id="pv-tab-unloaded-title">Unloaded background tab</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 id="opt-appearance-heading">Appearance &amp; Language</h2>
+
+      <div class="field">
+        <label for="opt-language" id="lbl-language">Language</label>
+        <select id="opt-language">
+          <option value="auto" id="opt-lang-auto">Auto (browser locale)</option>
+          <option value="en">English</option>
+          <option value="ru">Русский</option>
+          <option value="uk">Українська</option>
+          <option value="sv">Svenska</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="opt-theme" id="lbl-theme">Theme</label>
+        <select id="opt-theme">
+          <option value="auto" id="opt-theme-auto">Auto (system)</option>
+          <option value="light" id="opt-theme-light">Light</option>
+          <option value="dark" id="opt-theme-dark">Dark</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="opt-tab-font" id="lbl-tab-font">Tab font size</label>
+        <div class="range-wrap">
+          <input id="opt-tab-font" type="range" min="10" max="20" step="1" />
+          <span class="range-val" id="val-tab-font">12px</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="opt-folder-font" id="lbl-folder-font">Folder font size</label>
+        <div class="range-wrap">
+          <input id="opt-folder-font" type="range" min="10" max="22" step="1" />
+          <span class="range-val" id="val-folder-font">12px</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <div>
+          <label for="opt-row-height" id="lbl-row-height">Row height</label>
+          <div class="hint" id="hint-row-height" hidden></div>
+        </div>
+        <div class="range-wrap">
+          <input id="opt-row-height" type="range" min="18" max="36" step="1" />
+          <span class="range-val" id="val-row-height">22px</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="opt-indent" id="lbl-indent">Indent per level</label>
+        <div class="range-wrap">
+          <input id="opt-indent" type="range" min="6" max="24" step="1" />
+          <span class="range-val" id="val-indent">10px</span>
+        </div>
+      </div>
+
+      <label class="check-field">
+        <input id="opt-show-counts" type="checkbox" />
+        <span id="lbl-show-counts">Show child count badges on folders and parent tabs</span>
+      </label>
+
+      <label class="check-field">
+        <input id="opt-show-group-rail" type="checkbox" />
+        <span id="lbl-show-group-rail">Show vertical group rail</span>
+      </label>
+
+      <label class="check-field">
+        <input id="opt-dim-unloaded" type="checkbox" />
+        <span id="lbl-dim-unloaded">Dim unloaded (discarded) tabs</span>
+      </label>
+
+      <label class="check-field">
+        <input id="opt-show-audio-title" type="checkbox" />
+        <span id="lbl-show-audio-title">Show ♫ in window title &amp; taskbar when audio plays</span>
+      </label>
+    </section>
+
+    <section class="card">
+      <h2 id="opt-tree-heading">Tree behaviour</h2>
+
+      <label class="check-field">
+        <input id="opt-auto-nest" type="checkbox" />
+        <span id="lbl-auto-nest">Auto-nest tabs opened from another tab</span>
+      </label>
+
+      <div class="field">
+        <label for="opt-append-at" id="lbl-append-at">Place new child tabs at</label>
+        <select id="opt-append-at">
+          <option value="bottom" id="opt-append-bottom">Bottom of subtree</option>
+          <option value="top" id="opt-append-top">Top of subtree</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="opt-max-depth" id="lbl-max-depth">Maximum auto-nesting depth</label>
+        <select id="opt-max-depth">
+          <option value="-1" id="opt-depth-unlimited">Unlimited</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+        </select>
+      </div>
+
+      <label class="check-field">
+        <input id="opt-promote" type="checkbox" />
+        <span id="lbl-promote">Promote child tabs when closing a parent tab</span>
+      </label>
+
+      <label class="check-field">
+        <input id="opt-hide-inactive" type="checkbox" />
+        <span id="lbl-hide-inactive">Hide tabs of inactive groups in the Firefox tab bar (tabHide)</span>
+      </label>
+    </section>
+
+    <section class="card">
+      <h2 id="opt-backups-heading">Session &amp; Backups</h2>
+
+      <div class="field">
+        <label for="opt-autosave-interval" id="lbl-autosave-interval">Autosave interval (minutes, 0 = disabled)</label>
+        <input id="opt-autosave-interval" type="number" min="0" max="1440" step="1" />
+      </div>
+
+      <div class="field">
+        <label for="opt-autosave-copies" id="lbl-autosave-copies">Maximum rotating backup copies</label>
+        <input id="opt-autosave-copies" type="number" min="1" max="20" step="1" />
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-backup-now" type="button">Backup now</button>
+        <span class="action-status" id="backup-status"></span>
+      </div>
+    </section>
+
+    <footer class="page-foot">
+      <div class="foot-left">
+        <button class="btn" id="btn-reset" type="button">Reset to defaults</button>
+        <span class="footer-status" id="footer-status"></span>
+      </div>
+      <div class="foot-links">
+        <a id="link-github" href="https://github.com/bapohka/TreeTab-voyager" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+        <span class="foot-sep" aria-hidden="true">·</span>
+        <a id="link-issues" href="https://github.com/bapohka/TreeTab-voyager/issues" target="_blank" rel="noopener noreferrer">Report an issue</a>
+        <span class="foot-sep" aria-hidden="true">·</span>
+        <span class="foot-version" id="opt-version"></span>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
