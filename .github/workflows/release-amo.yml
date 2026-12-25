@@ -1,0 +1,82 @@
+name: Release to Mozilla Add-ons (AMO)
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Syntax check and unit tests
+        run: |
+          npm run check
+          npm test
+
+      - name: Verify release tag matches manifest.json version
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          MANIFEST_VER=$(node -p "require('./manifest.json').version")
+          if [ "$TAG" != "$MANIFEST_VER" ]; then
+            echo "Tag ($TAG) does not match manifest.json version ($MANIFEST_VER)" >&2
+            exit 1
+          fi
+
+      - name: Stage clean extension package directory
+        run: |
+          mkdir -p _stage _artifacts
+          cp manifest.json LICENSE _stage/
+          cp -r icons src _stage/
+
+      - name: Build zip archive for GitHub Release
+        run: |
+          MANIFEST_VER=$(node -p "require('./manifest.json').version")
+          (cd _stage && zip -r "../_artifacts/treetab-voyager-${MANIFEST_VER}.zip" .)
+
+      - name: Pass GitHub Release notes to AMO (optional)
+        env:
+          RELEASE_BODY: ${{ github.event.release.body }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const notes = (process.env.RELEASE_BODY || "").trim();
+            if (notes) {
+              fs.writeFileSync("_amo_metadata.json", JSON.stringify({
+                version: { release_notes: { "en-US": notes } }
+              }, null, 2));
+            }
+          '
+
+      - name: Submit & sign on AMO (listed)
+        env:
+          WEB_EXT_API_KEY: ${{ secrets.WEB_EXT_API_KEY }}
+          WEB_EXT_API_SECRET: ${{ secrets.WEB_EXT_API_SECRET }}
+        run: |
+          EXTRA=""
+          if [ -f _amo_metadata.json ]; then
+            EXTRA="--amo-metadata _amo_metadata.json"
+          fi
+          npx --yes web-ext sign \
+            --channel=listed \
+            --source-dir=_stage \
+            --artifacts-dir=_artifacts \
+            --api-key="$WEB_EXT_API_KEY" \
+            --api-secret="$WEB_EXT_API_SECRET" \
+            $EXTRA
+
+      - name: Attach packaged zip to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "$GITHUB_REF_NAME" _artifacts/*.zip --clobber
