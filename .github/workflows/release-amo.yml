@@ -44,6 +44,12 @@ jobs:
           MANIFEST_VER=$(node -p "require('./manifest.json').version")
           (cd _stage && zip -r "../_artifacts/treetab-voyager-${MANIFEST_VER}.zip" .)
 
+      - name: Attach packaged zip to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "$GITHUB_REF_NAME" _artifacts/*.zip --clobber
+
       - name: Pass GitHub Release notes to AMO (optional)
         env:
           RELEASE_BODY: ${{ github.event.release.body }}
@@ -63,20 +69,19 @@ jobs:
           WEB_EXT_API_KEY: ${{ secrets.WEB_EXT_API_KEY }}
           WEB_EXT_API_SECRET: ${{ secrets.WEB_EXT_API_SECRET }}
         run: |
-          EXTRA=""
-          if [ -f _amo_metadata.json ]; then
-            EXTRA="--amo-metadata _amo_metadata.json"
+          if [ -z "$WEB_EXT_API_KEY" ] || [ -z "$WEB_EXT_API_SECRET" ]; then
+            echo "Missing WEB_EXT_API_KEY or WEB_EXT_API_SECRET secrets" >&2
+            exit 1
           fi
-          npx --yes web-ext sign \
-            --channel=listed \
-            --source-dir=_stage \
-            --artifacts-dir=_artifacts \
-            --api-key="$WEB_EXT_API_KEY" \
-            --api-secret="$WEB_EXT_API_SECRET" \
-            $EXTRA
-
-      - name: Attach packaged zip to GitHub Release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release upload "$GITHUB_REF_NAME" _artifacts/*.zip --clobber
+          ARGS=(
+            --channel=listed
+            --approval-timeout=0
+            --source-dir=_stage
+            --artifacts-dir=_artifacts
+            --api-key="$WEB_EXT_API_KEY"
+            --api-secret="$WEB_EXT_API_SECRET"
+          )
+          if [ -f _amo_metadata.json ]; then
+            ARGS+=(--amo-metadata _amo_metadata.json)
+          fi
+          npx --yes web-ext@8 sign "${ARGS[@]}"
