@@ -8,7 +8,10 @@ A clean-room, ultra-light Firefox sidebar for hierarchical tabs — built with *
 ## Install
 - **[Install from Mozilla Add-ons (Firefox 142+)](https://addons.mozilla.org/en-US/firefox/addon/treetab-voyager/)**
 
-![TreeTab Voyager sidebar](assets/preview.png)
+<p>
+  <img src="assets/preview.png" alt="TreeTab Voyager sidebar" height="520" />
+  <img src="assets/context-menu.png" alt="TreeTab Voyager context menu" height="520" />
+</p>
 
 ## Highlights
 - **True Virtual Scroll (`O(viewport)`)**: renders only visible rows with `dataset.sig` DOM diffing, pure CSS-mask icons (zero inline `<svg><use>` clones per row), and a single shared hover close button.
