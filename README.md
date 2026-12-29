@@ -1,8 +1,12 @@
 # TreeTab Voyager
 
+[![Mozilla Add-ons](https://img.shields.io/amo/v/treetab-voyager?label=Firefox%20Add-on&logo=firefox)](https://addons.mozilla.org/en-US/firefox/addon/treetab-voyager/)
+[![License: MPL-2.0](https://img.shields.io/badge/License-MPL--2.0-blue.svg)](LICENSE)
+
 A clean-room, ultra-light Firefox sidebar for hierarchical tabs — built with **zero runtime dependencies**, **zero polling timers**, and **true O(viewport) virtual scrolling**.
 
-Licensed under **MPL-2.0**.
+## Install
+- **[Install from Mozilla Add-ons (Firefox 142+)](https://addons.mozilla.org/en-US/firefox/addon/treetab-voyager/)**
 
 ## Highlights
 - **True Virtual Scroll (`O(viewport)`)**: renders only visible rows with `dataset.sig` DOM diffing, pure CSS-mask icons (zero inline `<svg><use>` clones per row), and a single shared hover close button.
@@ -18,13 +22,10 @@ Licensed under **MPL-2.0**.
 - **Live Options & Multilingual UI**: instant font sizes (tabs & folders), row height with auto clipping guard, indent depth, light/dark/auto theme, unloaded tab dimming, double-click anywhere to open a new tab, and runtime i18n (`en`, `ru`, `uk`, `sv`).
 - **Zero Data Collection**: no telemetry, no cloud sync, no host permissions, 100% offline.
 
-## Quick Start (Firefox 142+)
-1. Open `about:debugging#/runtime/this-firefox`.
-2. Click **Load Temporary Add-on…**.
-3. Pick `manifest.json` (or a packaged `dist/treetab-voyager-0.1.0.zip`).
-
 ## Development
 ```bash
 npm test       # run pure unit tests (node --test)
 npm run check  # syntax check all JS files
 ```
+
+To test local changes in Firefox 142+, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…**, and pick `manifest.json`.
