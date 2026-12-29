@@ -8,10 +8,9 @@ A clean-room, ultra-light Firefox sidebar for hierarchical tabs — built with *
 ## Install
 - **[Install from Mozilla Add-ons (Firefox 142+)](https://addons.mozilla.org/en-US/firefox/addon/treetab-voyager/)**
 
-<p>
-  <img src="assets/preview.png" alt="TreeTab Voyager sidebar" height="520" />
-  <img src="assets/context-menu.png" alt="TreeTab Voyager context menu" height="520" />
-</p>
+| Tree sidebar with emoji folders & dimmed unloaded tabs | Compact context menu with 12-colour tint bar |
+| :---: | :---: |
+| <img src="assets/preview.png" alt="TreeTab Voyager sidebar showing emoji folders, right-aligned child counts, nested tab indentation, and dimmed unloaded tabs" height="520" /> | <img src="assets/context-menu.png" alt="TreeTab Voyager context menu with single-row 12-swatch colour bar, in-place folder creation, Alt+M move picker, and tab actions" height="520" /> |
 
 ## Highlights
 - **True Virtual Scroll (`O(viewport)`)**: renders only visible rows with `dataset.sig` DOM diffing, pure CSS-mask icons (zero inline `<svg><use>` clones per row), and a single shared hover close button.
