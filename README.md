@@ -8,6 +8,8 @@ A clean-room, ultra-light Firefox sidebar for hierarchical tabs — built with *
 ## Install
 - **[Install from Mozilla Add-ons (Firefox 142+)](https://addons.mozilla.org/en-US/firefox/addon/treetab-voyager/)**
 
+![TreeTab Voyager sidebar](assets/preview.png)
+
 ## Highlights
 - **True Virtual Scroll (`O(viewport)`)**: renders only visible rows with `dataset.sig` DOM diffing, pure CSS-mask icons (zero inline `<svg><use>` clones per row), and a single shared hover close button.
 - **Tiny Memory Footprint**: automatic 16×16 canvas favicon downscaling with hash-keyed caching and deduplicated `faviconTable` IPC transfers (measured ~`14–15 MB` total across 4 open sidebars with ~`0.30–0.40 MB` DOM per window).
